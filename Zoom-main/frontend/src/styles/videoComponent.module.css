@@ -80,58 +80,63 @@
 }
 
 /* ================= MOBILE RESPONSIVE (<= 768px) ================= */
+/* ================= MOBILE RESPONSIVE (<= 768px) ================= */
 @media (max-width: 768px) {
-    /* 1. रिमोट यूज़र्स के वीडियो ऊपर-नीचे और पूरी चौड़ाई में दिखें */
+    /* 1. सामने वाले का वीडियो ऊपर वाले हिस्से में दिखे */
     .conferenceView {
         flex-direction: column;
         align-items: center;
-        padding: 12px;
-        gap: 12px;
-        max-height: 75dvh;
+        padding: 10px;
+        gap: 8px;
+        height: 44dvh;
         overflow-y: auto;
     }
 
     .conferenceView video {
         width: 100%;
         min-width: unset;
-        height: 32vh;
+        height: 38dvh;
         max-height: 260px;
     }
 
-    /* 2. खुद का छोटा वीडियो (Self View) कोने में साफ दिखे */
+    /* 2. खुद का छोटा वीडियो (Self View) ऊपर दाईं या बाईं तरफ दिखे ताकि Chat के पीछे न छिपे */
     .meetUserVideo {
-        bottom: 80px;
-        left: 12px;
-        height: 16vh;
-        max-height: 140px;
-        border-radius: 14px;
-        border: 2px solid rgba(255, 255, 255, 0.25);
+        top: 12px;
+        bottom: auto;
+        right: 12px;
+        left: auto;
+        height: 15vh;
+        max-height: 125px;
+        border-radius: 12px;
+        border: 2px solid rgba(255, 255, 255, 0.35);
+        z-index: 40;
     }
 
-    /* 3. नीचे के कॉल कंट्रोल्स कॉम्पैक्ट रहें */
+    /* 3. नीचे के कॉल कंट्रोल्स */
     .buttonContainers {
-        bottom: 14px;
+        bottom: 12px;
         gap: 12px;
+        z-index: 50;
     }
 
     .buttonContainers svg {
         font-size: 1.8rem;
     }
 
-    /* 4. Chat बॉक्स मोबाइल पर पॉपअप/ओवरले की तरह पूरा चौड़ा खुले */
+    /* 4. Chat बॉक्स केवल नीचे के आधे हिस्से में खुले, ऊपर वीडियो के लिए जगह छोड़े */
     .chatRoom {
-        width: 92vw;
-        left: 4vw;
-        right: 4vw;
+        width: 94vw;
+        left: 3vw;
+        right: 3vw;
         top: auto;
-        bottom: 75px; /* कंट्रोल बटन्स के ठीक ऊपर */
-        height: 62dvh;
+        bottom: 68px; /* कंट्रोल बटन्स के ठीक ऊपर */
+        height: 45dvh; /* ऊपर वीडियो दिखने के लिए पर्याप्त जगह */
         padding-inline: 14px;
         border-radius: 16px;
-        box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.5);
+        box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.6);
+        z-index: 30;
     }
 
-    /* Chat के अंदर Input बॉक्स और SEND बटन एक ही लाइन में फिट रहें */
     .chattingArea {
         bottom: 6px;
         width: 100%;
@@ -143,6 +148,6 @@
     .chattingArea > div:first-child,
     .chattingArea input {
         flex: 1;
-        min-width: 0; /* इनपुट बॉक्स को बाहर निकलने से रोकता है */
+        min-width: 0;
     }
 }
